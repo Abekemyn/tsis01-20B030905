@@ -1,7 +1,7 @@
 test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
 T01,FR-02,automated,Load home and read data-testid of language buttons,lang-kk lang-ru lang-en present,all three present,PASS,2026-12-01,docs/evidence/test_results.json,
 T02,AC-01a,automated,Click lang-kk then read html lang and nav text,lang=kk and nav shows Басты,lang=kk nav=Басты,PASS,2026-12-01,docs/evidence/test_results.json,
-T03,AC-01b,automated,Choose kk then reload page,html lang still kk,kk,PASS,2026-12-01,docs/evidence/test_results.json,
+T03,AC-01b,automated,Choose kk reload and re-read lang and nav text,html lang kk and nav Басты,lang=kk nav=Басты,PASS,2026-12-01,docs/evidence/test_results.json,strengthened-after-review-R2
 T04,AC-01a,automated,Click lang-en then read html lang and title,lang=en and English title,lang=en title=Abubakir...,PASS,2026-12-01,docs/evidence/test_results.json,
 T05,FR-05,automated,Collect all data-section values on home,intro education subjects activities projects plans contact,all present,PASS,2026-12-01,docs/evidence/test_results.json,
 T06,FR-01,automated,Read characterSet viewport meta and title length,UTF-8 and viewport and non-empty title,UTF-8 viewport len>0,PASS,2026-12-01,docs/evidence/test_results.json,
@@ -11,7 +11,7 @@ T09,AC-02a,automated,Count project cards and check each href,at least 5 cards ea
 T10,AC-04a,automated,Inspect contact links and text,email and github present no phone,email+github no phone,PASS,2026-12-01,docs/evidence/test_results.json,
 T11,AC-06a,automated,Read accessible name of each language button,each has a name,Қазақша Русский English,PASS,2026-12-01,docs/evidence/test_results.json,
 T12,AC-07a,automated,Inspect education section across languages,KBTU + Information Systems + 20B030905,all present,PASS,2026-12-01,docs/evidence/test_results.json,
-T13,AC-08a,automated,Emulate prefers-reduced-motion reduce and read reveal opacity,opacity equals 1,1,PASS,2026-12-01,docs/evidence/test_results.json,
+T13,AC-08a,automated,Emulate reduced-motion and read animationName and opacity,animationName none and opacity 1,anim=none opacity=1,PASS,2026-12-01,docs/evidence/test_results.json,strengthened-after-review-R1
 T14,AC-03a,automated,Set viewport 375 and compare scrollWidth to innerWidth,no horizontal scroll,sw=375 iw=375,PASS,2026-12-01,docs/evidence/test_results.json,
 T15,FR-09,automated,At 375 click the menu toggle,nav gains open state,false->true,PASS,2026-12-01,docs/evidence/test_results.json,
 T16,FR-05,automated,Load privacy page check privacy section and language buttons,section present and 3 buttons,section=true langs=3,PASS,2026-12-01,docs/evidence/test_results.json,
@@ -21,3 +21,7 @@ T19,FR-01,manual,Read all Kazakh strings for natural wording,natural Kazakh no m
 T20,AC-02a,manual,curl each external project link,HTTPS 200 or redirect,systeam.kz 200 toqsan.kz 200 github x3 200,PASS,2026-12-01,docs/04_testing.md,fixed-pruned-unreachable-links
 T21,NFR-07,manual,Scan repository history for secrets and private data,no secrets or private data,clean,PASS,2026-12-01,docs/06_deployment.md,
 T22,AC-03a,manual,Usability test with another person on a real phone,person can switch language and navigate,not yet run,PENDING,,,owner-to-conduct-see-04_testing
+T23,FR-03,automated,Set localStorage lang to invalid value then reload,falls back to ru,ru,PASS,2026-12-01,docs/evidence/test_results.json,added-after-review-R3
+T24,NFR-05,automated,Compare key sets of kk ru en dictionaries,identical key sets,kk=ru=en 69 keys same=true,PASS,2026-12-01,docs/evidence/test_results.json,added-after-review-R3
+T25,FR-01,automated,Check every DOM data-i18n key exists in all languages,none missing,none,PASS,2026-12-01,docs/evidence/test_results.json,added-after-review-R3
+T26,NFR-01,automated,Measure right edge of every element at 375px,no element right edge beyond viewport,within viewport,PASS,2026-12-01,docs/evidence/test_results.json,added-after-review-R22

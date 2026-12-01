@@ -3,7 +3,7 @@
 ## 1. Automated checks
 
 A headless-Chrome harness (`tools/test_site.cjs`, puppeteer-core driving
-`/usr/bin/google-chrome-stable`) serves `src/` over `http://127.0.0.1` and runs 18 checks
+`/usr/bin/google-chrome-stable`) serves `src/` over `http://127.0.0.1` and runs 22 checks
 covering every acceptance criterion. Machine-readable output:
 `docs/evidence/test_results.json`.
 
@@ -13,7 +13,12 @@ Run:
 node tools/test_site.cjs
 ```
 
-**Result: 18 / 18 PASS, 0 FAIL** (2026-12-01). The checks map to requirements in `tests.csv`
+**Result: 22 / 22 PASS, 0 FAIL** (2026-12-01). Four checks (T23–T26) and two stronger
+assertions (T03, T13) were added after the independent review — see `05_ai_review.md`.
+T23 (invalid-storage fallback → FR-03), T24 (dictionary key parity → NFR-05), T25 (every DOM
+i18n key present in all languages → FR-01) and T26 (no element overflows the viewport at 375 px,
+measured directly rather than via `scrollWidth` → NFR-01) close the traceability gaps the review
+raised. The checks map to requirements in `tests.csv`
 (`test_id → ac_id`). Every acceptance criterion in `requirements.csv` is exercised by at least one
 test:
 

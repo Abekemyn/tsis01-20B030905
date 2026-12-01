@@ -76,17 +76,35 @@
     var toggle = document.querySelector('[data-testid="menu"]');
     var nav = document.getElementById("primary-nav");
     if (!toggle || !nav) return;
+
+    function closeMenu(returnFocus) {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) toggle.focus();
+    }
+
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    // close the menu after choosing a destination
+
+    // close after choosing a destination
     var links = nav.querySelectorAll("a");
     for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener("click", function () {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      links[i].addEventListener("click", function () { closeMenu(false); });
+    }
+
+    // Escape closes the menu and returns focus to the toggle
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) closeMenu(true);
+    });
+
+    // reset state when the viewport grows past the mobile breakpoint
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(min-width: 761px)");
+      var onChange = function (ev) { if (ev.matches) closeMenu(false); };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
     }
   }
 

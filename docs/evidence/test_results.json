@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total": 18,
-    "pass": 18,
+    "total": 22,
+    "pass": 22,
     "fail": 0
   },
   "results": [
@@ -27,9 +27,9 @@
       "id": "T03",
       "ac": "AC-01b",
       "category": "automated",
-      "desc": "Language persists after reload",
-      "expected": "kk",
-      "actual": "kk",
+      "desc": "Language + Kazakh content persist after reload",
+      "expected": "lang=kk & nav=Басты",
+      "actual": "lang=kk & nav=Басты",
       "result": "PASS"
     },
     {
@@ -114,12 +114,39 @@
       "result": "PASS"
     },
     {
+      "id": "T24",
+      "ac": "NFR-05",
+      "category": "automated",
+      "desc": "i18n dictionaries have identical key sets",
+      "expected": "kk=ru=en keys",
+      "actual": "kk=69 ru=69 en=69 same=true",
+      "result": "PASS"
+    },
+    {
+      "id": "T25",
+      "ac": "FR-01",
+      "category": "automated",
+      "desc": "Every DOM i18n key exists in all 3 languages",
+      "expected": "none missing",
+      "actual": "none",
+      "result": "PASS"
+    },
+    {
+      "id": "T23",
+      "ac": "FR-03",
+      "category": "automated",
+      "desc": "Invalid stored language falls back to ru",
+      "expected": "ru",
+      "actual": "ru",
+      "result": "PASS"
+    },
+    {
       "id": "T13",
       "ac": "AC-08a",
       "category": "automated",
-      "desc": "Reduced-motion keeps content visible (no fade-in)",
-      "expected": "opacity=1",
-      "actual": "1",
+      "desc": "Reduced-motion disables animation, content visible",
+      "expected": "animationName=none & opacity=1",
+      "actual": "anim=none opacity=1",
       "result": "PASS"
     },
     {
@@ -129,6 +156,15 @@
       "desc": "No horizontal scroll at 375px",
       "expected": "scrollWidth<=innerWidth+1",
       "actual": "sw=375 iw=375",
+      "result": "PASS"
+    },
+    {
+      "id": "T26",
+      "ac": "NFR-01",
+      "category": "automated",
+      "desc": "No element overflows the viewport at 375px",
+      "expected": "maxRight<=vw+1",
+      "actual": "vw=375 maxRight=375 worst=header.topbar",
       "result": "PASS"
     },
     {

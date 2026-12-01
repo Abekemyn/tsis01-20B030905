@@ -54,10 +54,11 @@ function serve() {
     rec("T02", "AC-01a", "automated", "Switch to Kazakh sets lang and content", "lang=kk & nav=Басты",
       `lang=${kk.lang} & nav=${kk.nav}`, kk.lang === "kk" && kk.nav === "Басты");
 
-    // T03 persistence across reload (AC-01b)
+    // T03 persistence across reload — lang AND Kazakh content (AC-01b)
     await page.reload({ waitUntil: "networkidle0" });
-    const persisted = await page.evaluate(() => document.documentElement.lang);
-    rec("T03", "AC-01b", "automated", "Language persists after reload", "kk", persisted, persisted === "kk");
+    const persisted = await page.evaluate(() => ({ lang: document.documentElement.lang, nav: document.querySelector('[data-i18n="nav.intro"]').textContent.trim() }));
+    rec("T03", "AC-01b", "automated", "Language + Kazakh content persist after reload", "lang=kk & nav=Басты",
+      `lang=${persisted.lang} & nav=${persisted.nav}`, persisted.lang === "kk" && persisted.nav === "Басты");
 
     // T04 switch to en sets lang + title changes (AC-01a)
     await page.click('[data-testid="lang-en"]');
@@ -135,15 +136,50 @@ function serve() {
       `id=${eduOk} KBTU=${/KBTU/.test(eduEn)} IS=${/Information Systems/.test(eduEn)}`,
       eduOk && /KBTU/.test(eduEn) && /Information Systems/.test(eduEn));
 
+    // T24 i18n dictionaries have identical key sets (NFR-05)
+    const parity = await page.evaluate(() => {
+      const L = window.I18N, ks = o => Object.keys(o).sort();
+      const kk = ks(L.kk), ru = ks(L.ru), en = ks(L.en);
+      const same = kk.length === ru.length && ru.length === en.length && kk.every((k, i) => k === ru[i] && k === en[i]);
+      return { same, kk: kk.length, ru: ru.length, en: en.length };
+    });
+    rec("T24", "NFR-05", "automated", "i18n dictionaries have identical key sets", "kk=ru=en keys",
+      `kk=${parity.kk} ru=${parity.ru} en=${parity.en} same=${parity.same}`, parity.same);
+
+    // T25 every data-i18n/-attr key used in the DOM exists in all 3 languages (FR-01)
+    const missing = await page.evaluate(() => {
+      const L = window.I18N, miss = [];
+      document.querySelectorAll("[data-i18n]").forEach(n => {
+        const k = n.getAttribute("data-i18n");
+        ["kk", "ru", "en"].forEach(c => { if (L[c][k] == null) miss.push(c + ":" + k); });
+      });
+      document.querySelectorAll("[data-i18n-attr]").forEach(n => {
+        n.getAttribute("data-i18n-attr").split(",").forEach(p => {
+          const parts = p.split(":"); if (parts[1]) { const key = parts[1].trim(); ["kk", "ru", "en"].forEach(c => { if (L[c][key] == null) miss.push(c + ":" + key); }); }
+        });
+      });
+      return miss;
+    });
+    rec("T25", "FR-01", "automated", "Every DOM i18n key exists in all 3 languages", "none missing",
+      missing.length ? missing.join(",") : "none", missing.length === 0);
+
+    // T23 invalid stored language falls back to default ru (FR-03)
+    await page.evaluate(() => { try { localStorage.setItem("lang", "zz"); } catch (e) {} });
+    await page.reload({ waitUntil: "networkidle0" });
+    const fb = await page.evaluate(() => document.documentElement.lang);
+    rec("T23", "FR-03", "automated", "Invalid stored language falls back to ru", "ru", fb, fb === "ru");
+
     // T13 reduced-motion disables animation (AC-08a)
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.reload({ waitUntil: "networkidle0" });
-    const opacity = await page.evaluate(() => {
+    const rm = await page.evaluate(() => {
       const el = document.querySelector(".reveal");
-      return getComputedStyle(el).opacity;
+      const s = getComputedStyle(el);
+      return { opacity: s.opacity, anim: s.animationName };
     });
-    rec("T13", "AC-08a", "automated", "Reduced-motion keeps content visible (no fade-in)", "opacity=1",
-      opacity, parseFloat(opacity) === 1);
+    // robust: under reduce, the animation must be disabled (name none) AND content visible
+    rec("T13", "AC-08a", "automated", "Reduced-motion disables animation, content visible", "animationName=none & opacity=1",
+      `anim=${rm.anim} opacity=${rm.opacity}`, rm.anim === "none" && parseFloat(rm.opacity) === 1);
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
 
     // ---- MOBILE 375 ----
@@ -154,6 +190,18 @@ function serve() {
     const scroll = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
     rec("T14", "AC-03a", "automated", "No horizontal scroll at 375px", "scrollWidth<=innerWidth+1",
       `sw=${scroll.sw} iw=${scroll.iw}`, scroll.sw <= scroll.iw + 1);
+
+    // T26 no element's right edge exceeds the viewport at 375px (true overflow, not masked by overflow-x) (NFR-01)
+    const ov = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth; let maxRight = 0, worst = "";
+      document.querySelectorAll("body *").forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.right > maxRight) { maxRight = r.right; worst = el.tagName.toLowerCase() + (el.className ? "." + String(el.className).split(" ")[0] : ""); }
+      });
+      return { vw, maxRight: Math.round(maxRight), worst };
+    });
+    rec("T26", "NFR-01", "automated", "No element overflows the viewport at 375px", "maxRight<=vw+1",
+      `vw=${ov.vw} maxRight=${ov.maxRight} worst=${ov.worst}`, ov.maxRight <= ov.vw + 1);
 
     // T15 mobile menu toggle works (FR-09)
     const menuBefore = await page.$eval("#primary-nav", n => n.classList.contains("open"));

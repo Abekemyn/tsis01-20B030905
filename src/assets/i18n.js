@@ -11,6 +11,7 @@ window.I18N = {
     "brand": "Әбубәкір Ынтықбаев",
     "menu.label": "Мәзірді ашу",
     "lang.label": "Сайт тілі",
+    "nav.label": "Негізгі мәзір",
     "nav.intro": "Басты",
     "nav.education": "Білім",
     "nav.subjects": "Бағыттар",
@@ -69,7 +70,7 @@ window.I18N = {
     "privacy.lead": "Қысқаша: бұл сайт сіз туралы ешқандай дербес дерек жинамайды.",
     "privacy.p1": "Жалғыз сақталатын нәрсе — сіз таңдаған сайт тілі (kk/ru/en), ол тек браузеріңіздің localStorage жадында сақталады. Бұл серверге жіберілмейді.",
     "privacy.p2": "Cookie жоқ, талдау жүйелері (аналитика) жоқ, бақылау жоқ, тіркелу жоқ. Сайт статикалық файлдардан тұрады.",
-    "privacy.p3": "Байланыс тек электрондық пошта арқылы. Форма жоқ, сондықтан деректеріңіз еш жерде сақталмайды.",
+    "privacy.p3": "Байланыс тек электрондық пошта арқылы — форма жоқ. Сайттың өз коды деректеріңізді жинамайды; алайда кез келген хостинг стандартты серверлік журнал жүргізуі мүмкін (мысалы, IP-мекенжай).",
     "privacy.contact": "Сұрақтар болса: a_yntykbaev@kbtu.kz"
   },
   ru: {
@@ -81,6 +82,7 @@ window.I18N = {
     "brand": "Абубакир Ынтыкбаев",
     "menu.label": "Открыть меню",
     "lang.label": "Язык сайта",
+    "nav.label": "Основное меню",
     "nav.intro": "Главная",
     "nav.education": "Образование",
     "nav.subjects": "Направления",
@@ -139,7 +141,7 @@ window.I18N = {
     "privacy.lead": "Коротко: этот сайт не собирает о вас никаких персональных данных.",
     "privacy.p1": "Единственное, что сохраняется — выбранный вами язык сайта (kk/ru/en), и только в localStorage вашего браузера. На сервер это не отправляется.",
     "privacy.p2": "Нет cookie, нет аналитики, нет трекинга, нет регистрации. Сайт состоит из статических файлов.",
-    "privacy.p3": "Связь только по электронной почте. Формы нет, поэтому ваши данные нигде не хранятся.",
+    "privacy.p3": "Связь только по электронной почте — формы нет. Код самого сайта не собирает ваши данные; при этом любой хостинг может вести стандартные серверные логи (например, IP-адрес).",
     "privacy.contact": "Вопросы: a_yntykbaev@kbtu.kz"
   },
   en: {
@@ -151,6 +153,7 @@ window.I18N = {
     "brand": "Abubakir Yntykbayev",
     "menu.label": "Open menu",
     "lang.label": "Site language",
+    "nav.label": "Main menu",
     "nav.intro": "Home",
     "nav.education": "Education",
     "nav.subjects": "Focus",
@@ -209,7 +212,7 @@ window.I18N = {
     "privacy.lead": "In short: this site collects no personal data about you.",
     "privacy.p1": "The only thing stored is your chosen site language (kk/ru/en), and only in your browser's localStorage. It is never sent to a server.",
     "privacy.p2": "No cookies, no analytics, no tracking, no sign-up. The site is made of static files.",
-    "privacy.p3": "Contact is by email only. There is no form, so none of your data is stored anywhere.",
+    "privacy.p3": "Contact is by email only — there is no form. This site's own code collects none of your data; note that any web host may keep standard server logs (for example, your IP address).",
     "privacy.contact": "Questions: a_yntykbaev@kbtu.kz"
   }
 };
