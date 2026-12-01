@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="doc.title">Абубакир Ынтыкбаев — инженер и предприниматель</title>
+  <meta name="description" data-i18n-attr="content:doc.desc"
+        content="Личный сайт Абубакира Ынтыкбаева: образование, проекты и контакты.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к основному содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Абубакир Ынтыкбаев</a>
+      <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false"
+              aria-controls="primary-nav" data-i18n-attr="aria-label:menu.label" aria-label="Открыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Main">
+        <a href="#intro" data-i18n="nav.intro">Главная</a>
+        <a href="#education" data-i18n="nav.education">Образование</a>
+        <a href="#subjects" data-i18n="nav.subjects">Направления</a>
+        <a href="#activities" data-i18n="nav.activities">Деятельность</a>
+        <a href="#projects" data-i18n="nav.projects">Проекты</a>
+        <a href="#plans" data-i18n="nav.plans">Планы</a>
+        <a href="#contact" data-i18n="nav.contact">Контакты</a>
+      </nav>
+      <span class="spacer"></span>
+      <div class="langs" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык сайта">
+        <button type="button" data-testid="lang-kk" data-lang="kk" aria-pressed="false" aria-label="Қазақша">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- INTRO / HERO -->
+    <section class="section hero" id="intro" data-section="intro">
+      <div class="container">
+        <img class="monogram" src="assets/monogram.svg" width="72" height="72"
+             alt="Абубакир Ынтыкбаев" data-i18n-attr="alt:intro.name">
+        <p class="kicker reveal" data-i18n="intro.kicker">Инженер-программист · предприниматель</p>
+        <h1 class="reveal" data-i18n="intro.name">Абубакир Ынтыкбаев</h1>
+        <p class="tagline reveal" data-i18n="intro.tagline">Создаю цифровые продукты и инструменты для трейдинга.</p>
+        <p class="lead reveal" data-i18n="intro.lead">Директор компании «Muqan Systems» и студент специальности «Информационные системы» в КБТУ. Делаю клиентские и собственные продукты с нуля.</p>
+        <div class="cta reveal">
+          <a class="btn primary" href="#projects" data-i18n="intro.cta.projects">Смотреть проекты</a>
+          <a class="btn" href="#contact" data-i18n="intro.cta.contact">Написать</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education" data-section="education">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.education">Образование</p>
+        <h2 data-i18n="education.title">Образование</h2>
+        <p class="lead" data-i18n="education.body">Родился в 2002 году. Совмещаю учёбу с реальными проектами: курсы по программированию, базам данных и бэкенду сразу применяю в работе.</p>
+        <ul class="facts">
+          <li><b data-i18n="education.kbtu">Казахстанско-Британский технический университет (КБТУ)</b></li>
+          <li><span class="k" data-i18n="education.spec">Специальность «Информационные системы»</span></li>
+          <li><span class="k" data-i18n="education.id">Студенческий ID: 20B030905</span></li>
+          <li><span class="k" data-i18n="education.school">Школа: «Лицей №39»</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SUBJECTS / FOCUS -->
+    <section class="section" id="subjects" data-section="subjects">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.subjects">Направления</p>
+        <h2 data-i18n="subjects.title">Основные направления</h2>
+        <p class="lead" data-i18n="subjects.lead">Области, на которых я фокусируюсь в учёбе и работе:</p>
+        <ul class="chips">
+          <li data-i18n="subjects.i1">Программная инженерия</li>
+          <li data-i18n="subjects.i2">Базы данных</li>
+          <li data-i18n="subjects.i3">Бэкенд-разработка</li>
+          <li data-i18n="subjects.i4">Веб-технологии</li>
+          <li data-i18n="subjects.i5">Основы искусственного интеллекта</li>
+          <li data-i18n="subjects.i6">Алгоритмический трейдинг</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="section" id="activities" data-section="activities">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.activities">Деятельность</p>
+        <h2 data-i18n="activities.title">Деятельность</h2>
+        <div class="timeline">
+          <div class="item"><p data-i18n="activities.mentor">Наставник школьника Алана Баймухана: вместе сделали проекты Jauynger и Simplify.</p></div>
+          <div class="item"><p data-i18n="activities.candidate">Баллотировался самовыдвиженцем в маслихат Алматы по округу №16 (выборы — 29 ноября 2026 года).</p></div>
+        </div>
+        <p class="muted" data-i18n="activities.body">Помимо технической работы стараюсь делиться знаниями с молодёжью и участвовать в общественных инициативах.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section wide" id="projects" data-section="projects">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.projects">Проекты</p>
+        <h2 data-i18n="projects.title">Проекты</h2>
+        <p class="lead" data-i18n="projects.lead">Избранные публичные проекты. У каждого указаны роль и ссылка.</p>
+        <div class="cards">
+          <a class="card" href="https://systeam.kz" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+            <h3 data-i18n="projects.jauynger.name">Jauynger</h3>
+            <p class="role"><b data-i18n="projects.role">Роль</b>: <span data-i18n="projects.jauynger.role">Ведущий разработчик (мобильное приложение для госпортала; заказчик — АО «Казахстан ГИС Центр»)</span></p>
+            <span class="go">systeam.kz →</span>
+          </a>
+          <a class="card" href="https://toqsan.kz" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            <h3 data-i18n="projects.toqsan.name">TOQSAN.KZ</h3>
+            <p class="role"><b data-i18n="projects.role">Роль</b>: <span data-i18n="projects.toqsan.role">Разработчик</span></p>
+            <span class="go">toqsan.kz →</span>
+          </a>
+          <a class="card" href="https://github.com/Abekemyn/SumrakTrading-Laravel" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 17l5-5-5-5M12 19h9"/></svg>
+            <h3 data-i18n="projects.sumrak.name">SumrakTrading</h3>
+            <p class="role"><b data-i18n="projects.role">Роль</b>: <span data-i18n="projects.sumrak.role">Автор — собственный рыночный индикатор (проект курса Backend в КБТУ)</span></p>
+            <span class="go">github.com →</span>
+          </a>
+          <a class="card" href="https://github.com/Abekemyn/natively-codex-stt-patch" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            <h3 data-i18n="projects.stt.name">natively-codex-stt-patch</h3>
+            <p class="role"><b data-i18n="projects.role">Роль</b>: <span data-i18n="projects.stt.role">Автор — патч с открытым исходным кодом</span></p>
+            <span class="go">github.com →</span>
+          </a>
+          <a class="card" href="https://github.com/Abekemyn" target="_blank" rel="noopener noreferrer">
+            <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <h3 data-i18n="projects.github.name">Весь код на GitHub</h3>
+            <p class="role"><b data-i18n="projects.role">Роль</b>: <span data-i18n="projects.github.role">Профиль</span></p>
+            <span class="go">github.com/Abekemyn →</span>
+          </a>
+        </div>
+        <p class="muted" data-i18n="projects.more">Другие работы: Takhet+, QADAM, orta.study, EduLab.</p>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section" id="plans" data-section="plans">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.plans">Планы</p>
+        <h2 data-i18n="plans.title">Планы</h2>
+        <p class="lead" data-i18n="plans.body">Развиваю собственные торговые алгоритмы и рыночный индикатор, расширяю свои цифровые продукты.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" data-section="contact">
+      <div class="container">
+        <p class="kicker" data-i18n="nav.contact">Контакты</p>
+        <h2 data-i18n="contact.title">Контакты</h2>
+        <p class="lead" data-i18n="contact.body">Напишите мне или посмотрите мои работы на GitHub.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:a_yntykbaev@kbtu.kz">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>
+            <span data-i18n="contact.email">Электронная почта</span>
+          </a>
+          <a class="btn" href="https://github.com/Abekemyn" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+            <span data-i18n="contact.github">GitHub</span>
+          </a>
+          <a class="btn" href="privacy.html" data-i18n="contact.privacy">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> <span data-i18n="brand">Абубакир Ынтыкбаев</span>. <span data-i18n="footer.rights">Все права защищены.</span></span>
+      <a href="privacy.html" data-i18n="contact.privacy">Политика конфиденциальности</a>
+    </div>
+  </footer>
+</body>
+</html>

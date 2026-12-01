@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="doc.title.privacy">Конфиденциальность — Абубакир Ынтыкбаев</title>
+  <meta name="description" data-i18n-attr="content:doc.desc.privacy"
+        content="О том, какие данные этот сайт хранит и какие не хранит.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к основному содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" data-i18n="brand">Абубакир Ынтыкбаев</a>
+      <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false"
+              aria-controls="primary-nav" data-i18n-attr="aria-label:menu.label" aria-label="Открыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <nav class="nav" id="primary-nav" aria-label="Main">
+        <a href="index.html#intro" data-i18n="nav.intro">Главная</a>
+        <a href="index.html#projects" data-i18n="nav.projects">Проекты</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Контакты</a>
+      </nav>
+      <span class="spacer"></span>
+      <div class="langs" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Язык сайта">
+        <button type="button" data-testid="lang-kk" data-lang="kk" aria-pressed="false" aria-label="Қазақша">KK</button>
+        <button type="button" data-testid="lang-ru" data-lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+        <button type="button" data-testid="lang-en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="privacy" data-section="privacy">
+      <div class="container">
+        <p class="kicker" data-i18n="privacy.title">Конфиденциальность</p>
+        <h1 data-i18n="privacy.title">Конфиденциальность</h1>
+        <p class="lead" data-i18n="privacy.lead">Коротко: этот сайт не собирает о вас никаких персональных данных.</p>
+        <p data-i18n="privacy.p1">Единственное, что сохраняется — выбранный вами язык сайта (kk/ru/en), и только в localStorage вашего браузера. На сервер это не отправляется.</p>
+        <p data-i18n="privacy.p2">Нет cookie, нет аналитики, нет трекинга, нет регистрации. Сайт состоит из статических файлов.</p>
+        <p data-i18n="privacy.p3">Связь только по электронной почте. Формы нет, поэтому ваши данные нигде не хранятся.</p>
+        <p class="muted" data-i18n="privacy.contact">Вопросы: a_yntykbaev@kbtu.kz</p>
+        <p style="margin-top:22px"><a class="btn" href="index.html" data-i18n="footer.back">Вернуться на главную</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> <span data-i18n="brand">Абубакир Ынтыкбаев</span>. <span data-i18n="footer.rights">Все права защищены.</span></span>
+      <a href="index.html" data-i18n="footer.back">Вернуться на главную</a>
+    </div>
+  </footer>
+</body>
+</html>
