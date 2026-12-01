@@ -1,0 +1,36 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,The site presents all content in Kazakh (kk) Russian (ru) and English (en),high,1
+FR-02,FR,,Each main page shows three language buttons with data-testid lang-kk lang-ru lang-en,high,1
+FR-03,FR,,The selected language persists across reloads via localStorage,medium,1
+FR-04,FR,,Switching language updates the html lang attribute to kk ru or en,high,1
+FR-05,FR,,Content is grouped into blocks marked data-section intro education subjects activities projects plans contact privacy,high,1
+FR-06,FR,,The projects section lists real public projects each with a name a role and an external HTTPS link,high,1
+FR-07,FR,,The contact section shows a GitHub link and the university email and no phone or address,high,1
+FR-08,FR,,A dedicated privacy page explains what data the site does and does not collect,medium,2
+FR-09,FR,,On narrow screens navigation collapses into a menu toggle with data-testid menu,medium,2
+FR-10,FR,,In-page navigation links scroll to the matching section,low,1
+NFR-01,NFR,,No horizontal scrolling at 375 px viewport width,high,1
+NFR-02,NFR,,All assets and links use HTTPS and there are no http colon slash slash assets,high,1
+NFR-03,NFR,,Every image has a translated alt and interactive controls have accessible names,high,2
+NFR-04,NFR,,Core content loads with no network dependency and works from file protocol,medium,1
+NFR-05,NFR,,Translation strings are stored separately from markup for maintainability,medium,1
+NFR-06,NFR,,The site runs as static files on InfinityFree with no build step,high,1
+NFR-07,NFR,,No secrets personal sensitive data or client confidential data in repo or site,high,1
+NFR-08,NFR,,Animations are disabled when prefers-reduced-motion is set,low,2
+US-01,US,,As a visitor I want to switch the language so I can read in my own language,high,1
+AC-01a,AC,US-01,Given I am on the home page When I click lang-kk Then html lang becomes kk and visible content is Kazakh,high,1
+AC-01b,AC,US-01,Given I selected a language When I reload the page Then the same language is shown,medium,1
+US-02,US,,As a recruiter I want to see real projects with links so I can judge the work,high,1
+AC-02a,AC,US-02,Given the projects section When I view it Then at least five projects are listed each with a name a role and an HTTPS link,high,1
+US-03,US,,As a mobile visitor I want to read without horizontal scrolling,high,1
+AC-03a,AC,US-03,Given a 375 px wide viewport When the home page loads Then there is no horizontal scroll,high,1
+US-04,US,,As a visitor I want to find contact details easily,high,1
+AC-04a,AC,US-04,Given the contact section When I view it Then a GitHub link and an email are present and no phone or address is shown,high,1
+US-05,US,,As a privacy conscious visitor I want to know what data the site collects,medium,2
+AC-05a,AC,US-05,Given the privacy page When I read it Then it states that only a language preference is stored locally and there is no tracking,medium,2
+US-06,US,,As a screen reader user I want controls to have accessible names,high,2
+AC-06a,AC,US-06,Given the language buttons When inspected Then each has an accessible name via aria-label or text,high,2
+US-07,US,,As a visitor I want to understand the owner education and focus areas,medium,2
+AC-07a,AC,US-07,Given the education section When I view it Then KBTU Information Systems and the public student id are shown,medium,2
+US-08,US,,As a motion sensitive visitor I want animations to respect my system setting,low,2
+AC-08a,AC,US-08,Given prefers-reduced-motion is set When the page loads Then non-essential animations do not play,low,2
