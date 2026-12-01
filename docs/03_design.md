@@ -44,7 +44,7 @@ Browser
  ├─ assets/style.css               (mobile-first CSS, light/dark, reduced-motion)
  ├─ assets/i18n.js                 (kk/ru/en dictionary — data, separate from markup)
  └─ assets/app.js                  (i18n engine, language persistence, menu, nav)
-Hosting: InfinityFree htdocs (static).  Preview: tsis.systeam.kz via nginx over HTTPS.
+Hosting: the owner's nginx server, static files served over HTTPS at tsis.systeam.kz.
 ```
 
 On load, `app.js` reads the saved language from `localStorage` (default `ru`), applies the
@@ -81,7 +81,7 @@ to visitors on the privacy page.
   drifts out of sync, and turns a language switch into a full navigation.
 
 **D2 — No framework (semantic HTML + vanilla JS) over React/Vue.**
-- Chosen: vanilla. **Pros:** zero build step (required for InfinityFree), tiny payload, no
+- Chosen: vanilla. **Pros:** zero build step (required for simple static hosting), tiny payload, no
   dependency/version risk, works offline and from `file://`. **Cons:** more manual DOM code,
   which is acceptable at this size.
 - Rejected: a SPA framework — a build pipeline and larger payload for no real benefit here.

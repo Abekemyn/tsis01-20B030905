@@ -92,7 +92,7 @@ content("Requirements", "What",
 
 content("Design & architecture", "How",
         [("Client-side i18n (one DOM + dictionary) over 3 pages per language", ["instant switch, one source of truth, persists in localStorage"]),
-         ("No framework, semantic HTML + vanilla JS", ["zero build, tiny payload, works offline and on InfinityFree"]),
+         ("No framework, semantic HTML + vanilla JS", ["zero build, tiny payload, works offline and on any static host"]),
          ("Email + GitHub contact, no form", ["no back end, no stored visitor data, has_auth = false"])])
 
 content("The site", "Build",
@@ -114,16 +114,16 @@ content("AI use & independent review", "Honesty",
          "9 accepted, 1 corrected (kept overflow guard + added a real overflow test), 4 rejected with reasons"])
 
 content("Deployment", "Ship",
-        ["Production: upload src/ to InfinityFree htdocs (no server code)",
-         "Live HTTPS preview already up: tsis.systeam.kz (HTTP→HTTPS, .git not exposed)",
-         "Pre-push secret & data scan: clean",
+        ["Production: live on the owner's server — nginx serves src/ over HTTPS at tsis.systeam.kz",
+         "InfinityFree was proposed in the assignment but deliberately not used (own server instead)",
+         "HTTP->HTTPS redirect; .git not exposed; pre-push secret scan clean",
          "Released as v1.0; rollback via Git"])
 
 content("Hand-off (owner TODO)", "Next",
         ["Confirm the 'one billion' wording (currency) and hobbies",
          "Fill the group number in submission.json",
          "Run the with-another-person usability test (T22)",
-         "Upload to InfinityFree, then update site_url / 04_Demo.txt and re-tag v1.0"])
+         "Hosting is done (own server, tsis.systeam.kz); no InfinityFree upload pending"])
 
 # closing
 s = prs.slides.add_slide(BLANK)

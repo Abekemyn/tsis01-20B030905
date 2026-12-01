@@ -16,7 +16,7 @@ TSIS #01 · Software Engineering (KBTU) · Student ID 20B030905
 - Present the owner honestly in three languages (kk / ru / en).
 - Link to real, public projects and GitHub, with no private data.
 - Pass the automated browser checks defined for this assignment (language hooks, `data-section` blocks, metadata, `alt` text, 375 px no-scroll, HTTPS-only, no broken links).
-- Deploy as plain static files to free hosting (InfinityFree).
+- Deploy as plain static files on simple static hosting (served by the owner's nginx server over HTTPS).
 
 ## 3. Scope
 
@@ -34,7 +34,7 @@ TSIS #01 · Software Engineering (KBTU) · Student ID 20B030905
 
 ## 4. Constraints
 
-- Stack limited to semantic HTML, CSS, vanilla JS so it runs on InfinityFree (static or PHP) with no build step.
+- Stack limited to semantic HTML, CSS, vanilla JS so it runs on simple static hosting with no build step (served by the owner's nginx server; also host-portable).
 - All text in UTF-8; Kazakh must be human-quality.
 - Must work from `file://` and over HTTPS.
 - Content restricted to verified facts provided by the owner; unverified items become TODOs, not guesses.

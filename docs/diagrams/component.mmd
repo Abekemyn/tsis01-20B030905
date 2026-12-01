@@ -10,9 +10,7 @@ flowchart TB
     CSS --> HTML
     APP --> LS[("localStorage\nlang")]
   end
-  subgraph Hosting["Static hosting"]
-    IF["InfinityFree htdocs\n(production)"]
-    PV["tsis.systeam.kz\n(nginx, HTTPS preview)"]
+  subgraph Hosting["Static hosting (owner's server)"]
+    SRV["tsis.systeam.kz\nnginx + HTTPS (production)"]
   end
-  HTML -. deployed to .-> IF
-  HTML -. preview on .-> PV
+  HTML -. served by .-> SRV

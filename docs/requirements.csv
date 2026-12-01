@@ -14,7 +14,7 @@ NFR-02,NFR,,All assets and links use HTTPS and there are no http colon slash sla
 NFR-03,NFR,,Every image has a translated alt and interactive controls have accessible names,high,2
 NFR-04,NFR,,Core content loads with no network dependency and works from file protocol,medium,1
 NFR-05,NFR,,Translation strings are stored separately from markup for maintainability,medium,1
-NFR-06,NFR,,The site runs as static files on InfinityFree with no build step,high,1
+NFR-06,NFR,,The site runs as static files on simple static hosting (the owner nginx server) with no build step,high,1
 NFR-07,NFR,,No secrets personal sensitive data or client confidential data in repo or site,high,1
 NFR-08,NFR,,Animations are disabled when prefers-reduced-motion is set,low,2
 US-01,US,,As a visitor I want to switch the language so I can read in my own language,high,1

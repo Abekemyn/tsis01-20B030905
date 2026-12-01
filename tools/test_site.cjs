@@ -10,6 +10,7 @@ const puppeteer = require("/home/programmer/.npm-global/lib/node_modules/puppete
 const ROOT = path.join(__dirname, "..", "src");
 const EVID = path.join(__dirname, "..", "docs", "evidence");
 const CHROME = "/usr/bin/google-chrome-stable";
+const TARGET = process.env.TARGET_URL || null; // if set, test a live URL instead of serving src/ locally
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "application/javascript", ".svg": "image/svg+xml" };
 
 const results = [];
@@ -32,8 +33,8 @@ function serve() {
 }
 
 (async () => {
-  const srv = await serve();
-  const base = `http://127.0.0.1:${srv.address().port}`;
+  const srv = TARGET ? null : await serve();
+  const base = TARGET ? TARGET.replace(/\/$/, "") : `http://127.0.0.1:${srv.address().port}`;
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
 
   try {
@@ -244,8 +245,14 @@ function serve() {
           if (!found) broken.push(url + " " + l);
         } else {
           const target = l.split("#")[0];
-          const fp = path.join(ROOT, target);
-          if (!fs.existsSync(fp)) broken.push(url + " " + l);
+          if (TARGET) {
+            const abs = new URL(target, base + url).href;
+            const st = await page.evaluate(async (u) => { try { const r = await fetch(u, { method: "GET" }); return r.status; } catch (e) { return 0; } }, abs);
+            if (st !== 200) broken.push(url + " " + l + " (" + st + ")");
+          } else {
+            const fp = path.join(ROOT, target);
+            if (!fs.existsSync(fp)) broken.push(url + " " + l);
+          }
         }
       }
     }
@@ -261,7 +268,7 @@ function serve() {
 
   } finally {
     await browser.close();
-    srv.close();
+    if (srv) srv.close();
   }
 
   const pass = results.filter(r => r.result === "PASS").length;

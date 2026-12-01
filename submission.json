@@ -10,7 +10,7 @@
   "languages": ["kk", "ru", "en"],
   "has_auth": false,
   "known_limitations": [
-    "site_url currently points to the HTTPS preview (tsis.systeam.kz); the final production host is InfinityFree and site_url will be updated after upload",
+    "The site is hosted on the owner's own server (nginx, HTTPS at https://tsis.systeam.kz), not on InfinityFree as the assignment suggested",
     "Only the default language (Russian) is present in the static HTML for crawlers without JavaScript; JavaScript enhances to Kazakh/English",
     "The with-another-person usability test (T22) is pending and will be run by the owner",
     "Group number is intentionally left empty for the owner to fill"

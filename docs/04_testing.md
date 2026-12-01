@@ -7,13 +7,17 @@ A headless-Chrome harness (`tools/test_site.cjs`, puppeteer-core driving
 covering every acceptance criterion. Machine-readable output:
 `docs/evidence/test_results.json`.
 
-Run:
+Run (locally against `src/`, or against the live production host):
 
 ```
-node tools/test_site.cjs
+node tools/test_site.cjs                                   # serves src/ locally
+TARGET_URL=https://tsis.systeam.kz node tools/test_site.cjs  # tests the live site
 ```
 
-**Result: 22 / 22 PASS, 0 FAIL** (2026-12-01). Four checks (T23–T26) and two stronger
+**Result: 22 / 22 PASS, 0 FAIL** (2026-12-01). The recorded run in
+`docs/evidence/test_results.json` was executed **against the live production site
+https://tsis.systeam.kz** (not a local copy); the broken-link check (T18) verifies each internal
+link over HTTP on the live host. Four checks (T23–T26) and two stronger
 assertions (T03, T13) were added after the independent review — see `05_ai_review.md`.
 T23 (invalid-storage fallback → FR-03), T24 (dictionary key parity → NFR-05), T25 (every DOM
 i18n key present in all languages → FR-01) and T26 (no element overflows the viewport at 375 px,

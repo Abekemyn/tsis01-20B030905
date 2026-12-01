@@ -21,7 +21,7 @@ Technically, two design choices shaped everything. First, client-side i18n with 
 separate dictionary (`i18n.js`) instead of three pages per language — this made switching instant
 and kept the content in one place, at the cost of only the default language being present for
 no-JavaScript crawlers. Second, no framework and no build step, because the site has to run as flat
-files on InfinityFree; the trade-off is more manual DOM code, which at this size is fine. Keeping
+files on plain static hosting; the trade-off is more manual DOM code, which at this size is fine. Keeping
 the translation strings out of the markup also made a test possible: a parity check that all three
 languages expose exactly the same 69 keys, which would have caught a missing translation that the
 eye never would.
