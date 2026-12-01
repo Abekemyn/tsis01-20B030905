@@ -100,7 +100,7 @@ img, svg { max-width: 100%; }
 
 /* ---------- sections ---------- */
 main { display: block; }
-.section { padding: 64px 0; border-top: 1px solid var(--line); }
+.section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
 .section:first-of-type { border-top: 0; }
 .section .container { max-width: var(--textw); }
 .section.wide .container { max-width: var(--maxw); }
@@ -164,7 +164,9 @@ main { display: block; }
 
 /* entrance animation */
 .reveal { opacity: 0; transform: translateY(14px); animation: rise .6s ease forwards; }
-.section:nth-child(2) .reveal { animation-delay: .04s; }
+.reveal:nth-child(2) { animation-delay: .05s; }
+.reveal:nth-child(3) { animation-delay: .10s; }
+.reveal:nth-child(4) { animation-delay: .15s; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 /* ---------- responsive ---------- */
