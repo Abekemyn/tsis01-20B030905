@@ -1,0 +1,21 @@
+flowchart TB
+  subgraph TopBar["Top bar (sticky)"]
+    direction LR
+    Logo["Logo / name"]
+    Nav["Anchor nav: intro · education · subjects · activities · projects · plans · contact"]
+    Lang["[ KK ] [ RU ] [ EN ]"]
+  end
+  Hero["HERO (#intro)\nName, one-line positioning, primary links"]
+  Edu["#education  (text column + facts)"]
+  Subj["#subjects  (chips / list)"]
+  Act["#activities  (timeline)"]
+  subgraph Proj["#projects (card grid, 3 columns)"]
+    direction LR
+    P1["card"]
+    P2["card"]
+    P3["card"]
+  end
+  Plans["#plans  (text)"]
+  Contact["#contact  (GitHub + email)"]
+  Footer["Footer: copyright · privacy link · language"]
+  TopBar --> Hero --> Edu --> Subj --> Act --> Proj --> Plans --> Contact --> Footer

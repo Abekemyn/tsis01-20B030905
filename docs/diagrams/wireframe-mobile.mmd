@@ -1,0 +1,19 @@
+flowchart TB
+  subgraph TopBar["Top bar (375 px)"]
+    direction LR
+    Logo["Logo"]
+    Menu["[≡] menu (data-testid=menu)"]
+    Lang["[KK][RU][EN]"]
+  end
+  Panel["Nav panel (toggled by menu)\nintro / education / subjects / activities / projects / plans / contact"]
+  Hero["HERO (#intro) — single column"]
+  Edu["#education"]
+  Subj["#subjects"]
+  Act["#activities"]
+  P1["#projects — card 1 (full width)"]
+  P2["card 2"]
+  P3["card 3"]
+  Plans["#plans"]
+  Contact["#contact"]
+  Footer["Footer + privacy link"]
+  TopBar --> Panel --> Hero --> Edu --> Subj --> Act --> P1 --> P2 --> P3 --> Plans --> Contact --> Footer

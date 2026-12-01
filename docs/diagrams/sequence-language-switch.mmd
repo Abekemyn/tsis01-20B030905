@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor User
+  participant Btn as Language button (data-testid=lang-xx)
+  participant App as app.js (i18n engine)
+  participant Dict as i18n.js (kk/ru/en)
+  participant DOM as Document
+  participant LS as localStorage
+
+  User->>Btn: click / Enter
+  Btn->>App: setLang("kk"|"ru"|"en")
+  App->>Dict: read strings for code
+  Dict-->>App: { key: text, ... }
+  App->>DOM: update [data-i18n] text and attributes
+  App->>DOM: set documentElement.lang = code
+  App->>DOM: translate <title> and meta description
+  App->>Btn: set aria-pressed on active button
+  App->>LS: write lang = code
+  Note over App,DOM: On next load app.js reads LS.lang (default ru) and re-applies

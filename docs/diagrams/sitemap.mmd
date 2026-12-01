@@ -1,0 +1,13 @@
+graph TD
+  Home["index.html — Main page"]
+  Priv["privacy.html — Privacy"]
+  Home --> I["#intro"]
+  Home --> E["#education"]
+  Home --> S["#subjects"]
+  Home --> A["#activities"]
+  Home --> P["#projects"]
+  Home --> N["#plans"]
+  Home --> C["#contact"]
+  Home -->|footer link| Priv
+  Priv --> PR["#privacy"]
+  Priv -->|back| Home

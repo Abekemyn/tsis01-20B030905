@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph Browser["Browser (client)"]
+    HTML["index.html / privacy.html\nsemantic markup\n[data-i18n], [data-section]"]
+    CSS["assets/style.css\nmobile-first, light/dark,\nprefers-reduced-motion"]
+    I18N["assets/i18n.js\nI18N = kk/ru/en dictionary (data)"]
+    APP["assets/app.js\ni18n engine, persistence,\nmenu toggle, smooth nav"]
+    HTML --> APP
+    I18N --> APP
+    APP --> HTML
+    CSS --> HTML
+    APP --> LS[("localStorage\nlang")]
+  end
+  subgraph Hosting["Static hosting"]
+    IF["InfinityFree htdocs\n(production)"]
+    PV["tsis.systeam.kz\n(nginx, HTTPS preview)"]
+  end
+  HTML -. deployed to .-> IF
+  HTML -. preview on .-> PV
