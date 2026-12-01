@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "total": 18,
+    "pass": 18,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "T01",
+      "ac": "FR-02",
+      "category": "automated",
+      "desc": "Language buttons present on home",
+      "expected": "lang-kk,lang-ru,lang-en",
+      "actual": "lang-en,lang-kk,lang-ru",
+      "result": "PASS"
+    },
+    {
+      "id": "T02",
+      "ac": "AC-01a",
+      "category": "automated",
+      "desc": "Switch to Kazakh sets lang and content",
+      "expected": "lang=kk & nav=Басты",
+      "actual": "lang=kk & nav=Басты",
+      "result": "PASS"
+    },
+    {
+      "id": "T03",
+      "ac": "AC-01b",
+      "category": "automated",
+      "desc": "Language persists after reload",
+      "expected": "kk",
+      "actual": "kk",
+      "result": "PASS"
+    },
+    {
+      "id": "T04",
+      "ac": "AC-01a",
+      "category": "automated",
+      "desc": "Switch to English sets lang and title",
+      "expected": "lang=en & English title",
+      "actual": "lang=en & title=Abubakir Yntykbayev — engineer and founder",
+      "result": "PASS"
+    },
+    {
+      "id": "T05",
+      "ac": "FR-05",
+      "category": "automated",
+      "desc": "Required home sections present",
+      "expected": "intro,education,subjects,activities,projects,plans,contact",
+      "actual": "intro,education,subjects,activities,projects,plans,contact",
+      "result": "PASS"
+    },
+    {
+      "id": "T06",
+      "ac": "FR-01",
+      "category": "automated",
+      "desc": "Charset UTF-8, viewport, non-empty title",
+      "expected": "UTF-8 & viewport & title>0",
+      "actual": "UTF-8 & vp=true & len=46",
+      "result": "PASS"
+    },
+    {
+      "id": "T07",
+      "ac": "NFR-03",
+      "category": "automated",
+      "desc": "Every <img> has non-empty alt",
+      "expected": "all imgs have alt",
+      "actual": "1 imgs, allAlt=true",
+      "result": "PASS"
+    },
+    {
+      "id": "T08",
+      "ac": "NFR-02",
+      "category": "automated",
+      "desc": "No http:// (insecure) assets or links",
+      "expected": "none",
+      "actual": "none",
+      "result": "PASS"
+    },
+    {
+      "id": "T09",
+      "ac": "AC-02a",
+      "category": "automated",
+      "desc": "At least 5 project cards each with HTTPS link",
+      "expected": ">=5 & all https",
+      "actual": "5 cards",
+      "result": "PASS"
+    },
+    {
+      "id": "T10",
+      "ac": "AC-04a",
+      "category": "automated",
+      "desc": "Contact has email + GitHub, no phone/address",
+      "expected": "email & github & no phone",
+      "actual": "email=true github=true tel=false phoneLike=false",
+      "result": "PASS"
+    },
+    {
+      "id": "T11",
+      "ac": "AC-06a",
+      "category": "automated",
+      "desc": "Language buttons have accessible names",
+      "expected": "all non-empty",
+      "actual": "Қазақша,Русский,English",
+      "result": "PASS"
+    },
+    {
+      "id": "T12",
+      "ac": "AC-07a",
+      "category": "automated",
+      "desc": "Education shows KBTU, Information Systems, student id",
+      "expected": "id + KBTU + spec",
+      "actual": "id=true KBTU=true IS=true",
+      "result": "PASS"
+    },
+    {
+      "id": "T13",
+      "ac": "AC-08a",
+      "category": "automated",
+      "desc": "Reduced-motion keeps content visible (no fade-in)",
+      "expected": "opacity=1",
+      "actual": "1",
+      "result": "PASS"
+    },
+    {
+      "id": "T14",
+      "ac": "AC-03a",
+      "category": "automated",
+      "desc": "No horizontal scroll at 375px",
+      "expected": "scrollWidth<=innerWidth+1",
+      "actual": "sw=375 iw=375",
+      "result": "PASS"
+    },
+    {
+      "id": "T15",
+      "ac": "FR-09",
+      "category": "automated",
+      "desc": "Mobile menu toggle opens nav",
+      "expected": "closed->open",
+      "actual": "false->true",
+      "result": "PASS"
+    },
+    {
+      "id": "T16",
+      "ac": "FR-05",
+      "category": "automated",
+      "desc": "Privacy page has privacy section + language buttons",
+      "expected": "section & 3 langs",
+      "actual": "section=true langs=3",
+      "result": "PASS"
+    },
+    {
+      "id": "T17",
+      "ac": "AC-05a",
+      "category": "automated",
+      "desc": "Privacy page states only language stored, no tracking",
+      "expected": "mentions language + no tracking/cookies",
+      "actual": "ok=true",
+      "result": "PASS"
+    },
+    {
+      "id": "T18",
+      "ac": "FR-10",
+      "category": "automated",
+      "desc": "No broken internal links/assets",
+      "expected": "none",
+      "actual": "none",
+      "result": "PASS"
+    }
+  ]
+}
