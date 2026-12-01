@@ -1,0 +1,4 @@
+URL: https://tsis.systeam.kz
+Commit: v1.0
+Test credentials: not required
+Known limitations: site_url points to the HTTPS preview until the InfinityFree upload; only the default language (Russian) is in static HTML for no-JavaScript crawlers; the with-another-person usability test (T22) is pending with the owner.

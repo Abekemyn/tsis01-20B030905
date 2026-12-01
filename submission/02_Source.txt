@@ -1,0 +1,5 @@
+Repository: https://github.com/Abekemyn/tsis01-20B030905
+Vibe platform project: Claude Code
+
+Release: v1.0
+Student ID: 20B030905
